@@ -76,10 +76,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    - target: {fileID: -1018664272722485354, guid: 08418bf8cfe2d324e954f3fce8933168, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: -3407056005371621, guid: 08418bf8cfe2d324e954f3fce8933168, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -92,22 +88,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    - target: {fileID: 4222038750118187488, guid: 08418bf8cfe2d324e954f3fce8933168, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: c74573fba9029154e94a4f12733e5158, type: 2}
-    - target: {fileID: 4963656898858886255, guid: 08418bf8cfe2d324e954f3fce8933168, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 5503586602117608443, guid: 08418bf8cfe2d324e954f3fce8933168, type: 3}
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    - target: {fileID: 8743813690021804245, guid: 08418bf8cfe2d324e954f3fce8933168, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: c74573fba9029154e94a4f12733e5158, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -136,15 +120,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67d53cf466b4bcf43a0b641314501b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _target: {fileID: 0}
+  Target: {fileID: 0}
   Offset: {x: -90, y: 0, z: 0}
-  _joint1: {fileID: 4263883626991114929}
-  _joint2: {fileID: 5177738224669932462}
-  _joint3: {fileID: 4128454830202507801}
-  _delayTime: 0.9
+  Joint1: {fileID: 4263883626991114929}
+  Joint2: {fileID: 5177738224669932462}
+  Joint3: {fileID: 4128454830202507801}
+  DelayTime: 0.9
 --- !u!95 &3861471599995859941
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -158,6 +142,7 @@ Animator:
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1

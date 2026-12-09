@@ -58,13 +58,13 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   AgentIndex: 0
-  connectRoomsInNavMesh: 0
   UseSceneData: 1
   CustomAgent: 0
   OverrideVoxelSize: 0
   VoxelSize: 0
   OverrideTileSize: 0
   TileSize: 0
+  MinRegionArea: 0.01
   GenerateLinks: 0
   <OnNavMeshInitialized>k__BackingField:
     m_PersistentCalls:

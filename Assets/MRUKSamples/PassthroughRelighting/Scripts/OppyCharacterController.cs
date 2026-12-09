@@ -1,6 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-using System.Collections;
 using Meta.XR.MRUtilityKit;
 using Meta.XR.MRUtilityKitSamples.HandInput;
 using Meta.XR.Samples;
@@ -18,11 +17,15 @@ namespace Meta.XR.MRUtilityKitSamples.PassthroughRelighting
     public class OppyCharacterController : MonoBehaviour
     {
         [SerializeField] private Transform respawnTransform;
+        [SerializeField, Tooltip("Horizontal distance in front of the user where the character respawns")]
+        private float _respawnDistance = 2f;
         [SerializeField] private float _speed = 1;
         [SerializeField] private float _turningLerp = 10;
         [SerializeField] OVRInput.RawButton _jumpButton = OVRInput.RawButton.A;
         [SerializeField] private float _jumpPower = .3f;
         [SerializeField] private float _jumpMultiplier = 6;
+        [SerializeField] private CanvasPointerHover _canvasPointerHover;
+
         float _finaljumpMultiplier = 1;
         private const float _gravity = 9.8f;
         [SerializeField] private float _gravityMultiplier = 1;
@@ -50,7 +53,7 @@ namespace Meta.XR.MRUtilityKitSamples.PassthroughRelighting
         private InputAction _moveAction;
         private InputAction _jumpAction;
 
-        void Start()
+        private void Start()
         {
             _characterController = GetComponent<CharacterController>();
             _animator = GetComponent<Animator>();
@@ -335,18 +338,25 @@ namespace Meta.XR.MRUtilityKitSamples.PassthroughRelighting
 
             if (canJump)
             {
-                if ((_jumpAction.WasPressedThisFrame() || OVRInput.GetDown(_jumpButton) || HandJumpDown) && !IsInvoking("Jump"))
+                var handInput = HandInputManager.Instance;
+                bool isHandPointerOverUi = handInput != null
+                    && handInput.CurrentInputMode == InputMode.Hands
+                    && _canvasPointerHover.IsPointedAt;
+                if (!isHandPointerOverUi)
                 {
-                    _finaljumpMultiplier = 1;
-                    _timeSinceGrounded = _coyoteTime + 1f; // Prevent double jumps
-                    ResetInactivitySettings();
-                    _animator.SetTrigger(jumpTrigger);
-                    Invoke("Jump", .2f);
-                }
-                // Only accumulate jump power while jump is charging (after pressing, before executing)
-                if (IsInvoking("Jump") && (_jumpAction.IsPressed() || OVRInput.Get(_jumpButton) || HandJumpHeld))
-                {
-                    _finaljumpMultiplier += _jumpMultiplier * Time.deltaTime;
+                    if ((_jumpAction.WasPressedThisFrame() || OVRInput.GetDown(_jumpButton) || HandJumpDown) && !IsInvoking("Jump"))
+                    {
+                        _finaljumpMultiplier = 1;
+                        _timeSinceGrounded = _coyoteTime + 1f; // Prevent double jumps
+                        ResetInactivitySettings();
+                        _animator.SetTrigger(jumpTrigger);
+                        Invoke("Jump", .2f);
+                    }
+                    // Only accumulate jump power while jump is charging (after pressing, before executing)
+                    if (IsInvoking("Jump") && (_jumpAction.IsPressed() || OVRInput.Get(_jumpButton) || HandJumpHeld))
+                    {
+                        _finaljumpMultiplier += _jumpMultiplier * Time.deltaTime;
+                    }
                 }
             }
             else
@@ -409,6 +419,19 @@ namespace Meta.XR.MRUtilityKitSamples.PassthroughRelighting
                 }
             }
         }
+        // At floor height rather than the head's: the scene can load before the head is tracked, which put
+        // the respawn point at the tracking origin, below any floor that isn't at y = 0.
+        private Vector3 RespawnPositionOnFloor(MRUKRoom room)
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(respawnTransform.forward, Vector3.up).normalized;
+            Vector3 position = respawnTransform.position + forward * _respawnDistance;
+            if (room.FloorAnchor)
+            {
+                position.y = room.FloorAnchor.transform.position.y;
+            }
+            return position;
+        }
+
         [ContextMenu("Respawn")]
         public void Respawn()
         {
@@ -427,8 +450,8 @@ namespace Meta.XR.MRUtilityKitSamples.PassthroughRelighting
                     // This function was called before a room had a change to actually load
                     return;
                 }
-                Vector3 respawnPos = respawnTransform.position + respawnTransform.forward;
-                if (currentRoom.IsPositionInRoom(respawnPos))
+                Vector3 respawnPos = RespawnPositionOnFloor(currentRoom);
+                if (currentRoom.IsPositionInRoom(respawnPos + Vector3.up * (_characterController.height * 0.5f)))
                 {
                     transform.position = respawnPos;
                 }

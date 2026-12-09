@@ -42,3 +42,6 @@ MonoBehaviour:
   toggleFollowTranslationButton: 0
   toggleFollowRotationButton: 0
   immersiveDebuggerToggleDisplayButton: 2
+  immersiveDebuggerToggleDisplayHandGesture: 2
+  useEyeGazePointing: 1
+  useMicrogestureScrolling: 1

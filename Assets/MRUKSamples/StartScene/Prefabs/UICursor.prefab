@@ -96,9 +96,6 @@ MonoBehaviour:
   useExpensiveSuperSample: 0
   useExpensiveSharpen: 0
   hidden: 0
-  overrideBlendFactors: 0
-  srcBlendFactor: 0
-  dstBlendFactor: 0
   isExternalSurface: 0
   externalSurfaceWidth: 0
   externalSurfaceHeight: 0
